@@ -9,7 +9,9 @@ See `README.md` for files, local preview and deployment.
 
 ## Design rules (decided by the owner)
 
-- Extreme-minimal terminal style: flat surfaces, hairline borders, no gradients or glow.
+- Futuristic terminal / HUD style (decided 2026-12-18, replaces the old "no glow" minimal rule):
+  animated particle background, HUD photo frame, glitch/decode text, 3D tilt cards, soft gold glow.
+  All motion lives in `fx.css` + `fx.js` and turns off under prefers-reduced-motion.
 - One typeface: JetBrains Mono.
 - One accent: gold (`#d9a463` dark, `#a3701f` light). No teal or blue.
 - The blinking cursor beside the name uses the text colour, not the accent.

@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step.
 
 ## Sections
 
-Hero · Stats · About · Expertise · Experience · Projects · Toolbox · Contact
+Hero · Ticker · Stats · About · Expertise · Experience · Projects · Toolbox · Contact
 
 The Projects section shows 8 systems: Email Agent, WhatsApp Agent, Voice AI / PBX
 Assistant, Social Media Engagement, Reporting Dashboards, Knowledge Base, Sera Vision
@@ -21,6 +21,10 @@ Assistant, Social Media Engagement, Reporting Dashboards, Knowledge Base, Sera V
 | `index.html` | All content and markup |
 | `styles.css` | Design tokens, layout, dark and light themes, responsive rules |
 | `script.js` | Theme toggle, mobile menu, scroll-spy, reveal, counter, hero boot typing |
+| `fx.css` | Futuristic layer: background grid/scanlines, HUD photo frame, glow, tilt cards, ticker |
+| `fx.js` | Particle network, cursor spotlight, 3D tilt, glitch/decode text, rotating roles, scroll progress, timeline fill, Dubai clock |
+| `assets/profile_photo.webp` | Compressed hero photo (17 KB), JPG kept as fallback |
+| `assets/og-image.png` | 1200×630 link-preview image for LinkedIn/WhatsApp |
 | `assets/profile_photo.jpg` | Hero photo |
 | `assets/favicon.svg` | Browser tab icon |
 | `CLAUDE.md` | Project context and rules for Claude Code |
@@ -46,6 +50,9 @@ git push
 ```
 
 ## Editing
+
+- **Rotating roles under the name:** `data-roles` on `.hero__role` in `index.html`, separated by `|`.
+- **Ticker numbers:** `.ticker__item` spans in `index.html` (the row is repeated twice for the loop).
 
 - **Text:** edit `index.html`.
 - **Accent colour:** `--accent`, `--accent-dim` and `--accent-10` at the top of
