@@ -11,6 +11,31 @@
   <meta property="og:title" content="Ahmed Mokhtar — Hospitality Management & AI Developer" />
   <meta property="og:description" content="Combining deep hotel operations experience with AI automation to help hotels deliver faster, smarter, more personalized guest service." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ahmed-mokhtar12.github.io/" />
+  <meta property="og:image" content="https://ahmed-mokhtar12.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ahmed Mokhtar — Hospitality Management & AI Developer" />
+  <meta name="twitter:image" content="https://ahmed-mokhtar12.github.io/assets/og-image.png" />
+  <link rel="canonical" href="https://ahmed-mokhtar12.github.io/" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ahmed Mokhtar",
+    "jobTitle": "Hospitality Management & AI Developer",
+    "url": "https://ahmed-mokhtar12.github.io/",
+    "image": "https://ahmed-mokhtar12.github.io/assets/profile_photo.jpg",
+    "sameAs": [
+      "https://www.linkedin.com/in/ahmed-mokhtar-hospitality-ai/",
+      "https://github.com/Ahmed-Mokhtar12"
+    ],
+    "knowsAbout": ["Hotel Operations", "Front Office Management", "AI Agents", "Python Automation", "Voice AI", "RAG", "Computer Vision"]
+  }
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
@@ -20,8 +45,16 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="fx.css" />
 </head>
 <body>
+  <!-- Futuristic background layers (see fx.css / fx.js) -->
+  <div class="fx-progress" aria-hidden="true"></div>
+  <div class="fx-grid" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="fx-scanlines" aria-hidden="true"></div>
+  <div class="fx-spot" aria-hidden="true"></div>
+
   <!-- ===================== NAV ===================== -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
@@ -42,7 +75,7 @@
       <div class="nav__actions">
         <span class="nav__status" title="Ahmed's AI automation system">
           <span class="nav__status-dot" aria-hidden="true"></span>
-          SERA · ONLINE
+          SERA · ONLINE<span class="nav__clock-wrap"> · <span class="nav__clock" aria-label="Dubai time">--:--</span></span>
         </span>
 
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">
@@ -81,8 +114,8 @@
           </div>
 
           <p class="hero__eyebrow">Hospitality Management &amp; AI Developer</p>
-          <h1 class="hero__name">Ahmed Mokhtar<span class="hero__cursor" aria-hidden="true"></span></h1>
-          <h2 class="hero__headline">Hospitality Management &amp; AI Developer</h2>
+          <h1 class="hero__name"><span class="hero__name-text" data-text="Ahmed Mokhtar">Ahmed Mokhtar</span><span class="hero__cursor" aria-hidden="true"></span></h1>
+          <p class="hero__headline"><span class="hero__headline-prefix">&gt; building</span><span class="hero__role" data-roles="AI agents for hotels|WhatsApp &amp; email automation|Voice AI / PBX assistants|computer vision for guest flow|smarter guest experiences">AI agents for hotels</span></p>
           <p class="hero__intro">
             I combine deep hotel operations experience with AI automation to help hotels
             deliver faster, smarter, and more personalized guest service.
@@ -102,8 +135,21 @@
         <div class="hero__visual reveal">
           <!-- PHOTO PLACEHOLDER — see README to swap the monogram for a real photo -->
           <div class="scan-frame" id="avatar">
+            <span class="hud-ring hud-ring--1" aria-hidden="true"></span>
+            <span class="hud-ring hud-ring--2" aria-hidden="true"></span>
+            <span class="hud-ring hud-ring--3" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+            <span class="hud-label hud-label--1" aria-hidden="true">ID <b>AM-01</b></span>
+            <span class="hud-label hud-label--2" aria-hidden="true">SYSTEMS <b>65</b></span>
+            <span class="hud-label hud-label--3" aria-hidden="true">EXP <b>20+ YRS</b></span>
             <div class="scan-frame__photo">
-              <img class="avatar__photo" src="assets/profile_photo.jpg" alt="Ahmed Mokhtar" />
+              <picture>
+                <source srcset="assets/profile_photo.webp" type="image/webp" />
+                <img class="avatar__photo" src="assets/profile_photo.jpg" alt="Ahmed Mokhtar" width="640" height="581" fetchpriority="high" />
+              </picture>
             </div>
           </div>
         </div>
@@ -113,6 +159,11 @@
         <span class="hero__scroll-line" aria-hidden="true"></span>
       </a>
     </section>
+
+    <!-- ===================== TICKER ===================== -->
+    <div class="ticker" aria-label="Key numbers">
+      <div class="ticker__track"><span class="ticker__item"><b>65</b> ACTIVE SYSTEMS</span><span class="ticker__item">RESPONSE <b>45 MIN → 10 SEC</b></span><span class="ticker__item"><b>+25%</b> CAPTURED LEADS</span><span class="ticker__item"><b>20+</b> YEARS IN HOSPITALITY</span><span class="ticker__item">AI AGENTS · VOICE AI · VISION</span><span class="ticker__item">POWERED BY <b>SERA</b></span><span aria-hidden="true" style="display:contents"><span class="ticker__item"><b>65</b> ACTIVE SYSTEMS</span><span class="ticker__item">RESPONSE <b>45 MIN → 10 SEC</b></span><span class="ticker__item"><b>+25%</b> CAPTURED LEADS</span><span class="ticker__item"><b>20+</b> YEARS IN HOSPITALITY</span><span class="ticker__item">AI AGENTS · VOICE AI · VISION</span><span class="ticker__item">POWERED BY <b>SERA</b></span></span></div>
+    </div>
 
     <!-- ===================== STATS ===================== -->
     <section class="stats section" id="stats">
@@ -586,5 +637,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="fx.js"></script>
 </body>
 </html>
