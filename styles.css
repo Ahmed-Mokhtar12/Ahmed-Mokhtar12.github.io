@@ -17,7 +17,7 @@
   --line-strong:   #333333;
   --text:          #eaeaea;
   --text-muted:    #8c8c8c;
-  --text-dim:      #565656;
+  --text-dim:      #808080;
 
   --accent:        #d9a463;   /* single accent — warm gold, used throughout */
   --accent-dim:    #d9a46366;
@@ -45,7 +45,7 @@
   --line-strong:   #c9c9c5;
   --text:          #171717;
   --text-muted:    #66665f;
-  --text-dim:      #9a9a94;
+  --text-dim:      #72726b;
 
   --accent:        #a3701f;
   --accent-dim:    #a3701f99;
@@ -55,7 +55,7 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: clip; }
+html { scroll-behavior: smooth; overflow-x: clip; background: var(--bg); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

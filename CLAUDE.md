@@ -9,12 +9,13 @@ See `README.md` for files, local preview and deployment.
 
 ## Design rules (decided by the owner)
 
-- Futuristic terminal / HUD style (decided 2026-12-18, replaces the old "no glow" minimal rule):
-  HUD photo frame, glitch/decode text, soft gold glow.
-- 3D depth: `scene.js` draws a night city around one hotel tower in plain WebGL2 (no library).
-  The camera moves to a new stop per section (`STOPS`). The portrait, cards and the Expertise
-  ring are CSS 3D in `fx.css` + `fx.js`. Without WebGL2 the old 2D particles return.
-- Do not add `isolation`, `backdrop-filter` or `overflow: hidden` to `.fx-card`: they flatten its 3D layers.
+- Calm version of the futuristic look (decided 2026-12-27: "less busy and less noisy", but keep the
+  layout, sections, cards and 3D city; a fully stripped minimal version was shown and rejected).
+- At most one or two things move by themselves per screen. No looping decoration, glow, glitch,
+  scanlines, ticker, emojis or badge boxes. Icons are one line-icon set (`<symbol>`s in `index.html`).
+- 3D depth: `scene.js` draws a night city around one hotel tower in plain WebGL2 (no library), with a
+  camera stop per section (`STOPS`). `veil` keeps it dim behind text. The portrait, cards, Expertise ring
+  and video phone are CSS 3D in `fx.css` + `fx.js`. The ring turns only when the visitor asks.
 - All motion turns off under prefers-reduced-motion (still city, plain Expertise grid).
 - One typeface: JetBrains Mono.
 - One accent: gold (`#d9a463` dark, `#a3701f` light). No teal or blue.
