@@ -107,7 +107,7 @@
   onScroll();
 
   /* ---------- 3D tilt + spotlight cards ---------- */
-  var cards = document.querySelectorAll('.stat-card, .project-card, .about__pillar, .skill-group, .timeline__content, .contact__card');
+  var cards = document.querySelectorAll('.stat-card, .project-card, .timeline__content, .contact__card');
   cards.forEach(function (card) {
     card.classList.add('fx-card');
     if (!finePointer || reduce) return;
@@ -237,6 +237,38 @@
     place();
   }
 
+  /* ---------- Video phones: turn with the pointer, face the viewer while playing ----------
+     Without this script the browser's own video controls are used. */
+  document.querySelectorAll('.phone').forEach(function (phone) {
+    var video = phone.querySelector('video'), play = phone.querySelector('.phone__play');
+    video.controls = false;
+    play.hidden = false;
+    play.addEventListener('click', function () {
+      video.controls = true;
+      video.focus();
+      var started = video.play();
+      if (started) started.catch(function () { /* the browser's controls stay available */ });
+    });
+    video.addEventListener('play', function () { play.hidden = true; phone.classList.add('is-playing'); });
+    video.addEventListener('ended', function () {
+      video.controls = false; play.hidden = false; phone.classList.remove('is-playing');
+      video.load(); // back to the poster
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { if (!en[en.length - 1].isIntersecting) video.pause(); }).observe(phone);
+    }
+    if (!finePointer || reduce) return;
+    var item = phone.closest('.video-item');
+    item.addEventListener('pointermove', function (e) {
+      var r = item.getBoundingClientRect();
+      phone.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 26).toFixed(2) + 'deg');
+      phone.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 14).toFixed(2) + 'deg');
+    });
+    item.addEventListener('pointerleave', function () {
+      phone.style.setProperty('--ry', '0deg'); phone.style.setProperty('--rx', '0deg');
+    });
+  });
+
   /* ---------- Magnetic buttons ---------- */
   if (finePointer && !reduce) {
     document.querySelectorAll('.btn').forEach(function (b) {
@@ -249,7 +281,7 @@
   }
 
   /* ---------- Stagger reveal inside grids ---------- */
-  document.querySelectorAll('.stats__grid, .cards-grid, .project-grid, .toolbox__grid, .timeline, .about__side').forEach(function (g) {
+  document.querySelectorAll('.stats__grid, .cards-grid, .project-grid, .timeline').forEach(function (g) {
     Array.prototype.forEach.call(g.querySelectorAll('.reveal'), function (el, i) {
       el.style.setProperty('--d', (i % 4) * 0.08 + 's');
     });

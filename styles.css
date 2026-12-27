@@ -55,7 +55,7 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -70,7 +70,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background .4s var(--ease), color .4s var(--ease);
 }
 
@@ -89,7 +89,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   padding-inline: var(--gutter);
 }
 
-.section { padding-block: clamp(60px, 8vw, 112px); position: relative; }
+.section { padding-block: clamp(52px, 6.5vw, 92px); position: relative; }
 /* Markdown-style "---" divider between sections. */
 .section + .section::before {
   content: "— — —";
@@ -386,7 +386,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* =========================================================
    STATS
    ========================================================= */
-.stats { padding-block: clamp(30px, 5vw, 56px); }
 .stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .stat-card {
   position: relative;
@@ -408,32 +407,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 .stat-card__label--lg { font-size: .96rem; }
 
 /* =========================================================
-   ABOUT
-   ========================================================= */
-.about__grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 5vw, 56px); align-items: start; }
-.about__body p { font-family: var(--font-mono); color: var(--text-muted); font-size: .96rem; line-height: 1.8; margin-bottom: 18px; }
-.doc-panel { display: block; width: 100%; margin-top: 26px; }
-.doc-heading { font-family: var(--font-mono); font-weight: 700; color: var(--accent); font-size: .95rem; margin-bottom: 10px; }
-.doc-text { font-family: var(--font-mono); color: var(--text); font-size: .95rem; line-height: 1.8; }
-.about__side { display: grid; gap: 16px; }
-.about__pillar {
-  display: flex; gap: 16px; padding: 20px;
-  border: 1px solid var(--line); border-radius: var(--radius);
-  transition: border-color .25s var(--ease);
-}
-.about__pillar:hover { border-color: var(--accent); }
-.about__pillar-icon {
-  flex: none; display: grid; place-items: center;
-  width: 42px; height: 42px; border-radius: var(--radius-sm);
-  border: 1px solid var(--line-strong); color: var(--accent); font-size: 1.25rem;
-}
-.about__pillar h3 { font-size: 1.05rem; margin-bottom: 4px; }
-.about__pillar p { color: var(--text-muted); font-size: .95rem; }
-
-/* =========================================================
    CARD GRIDS (Expertise)
    ========================================================= */
-.cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .feature-card {
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -484,11 +460,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* =========================================================
    PROJECTS
    ========================================================= */
-.project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.projects__more { color: var(--text-muted); font-size: .9rem; margin-top: 26px; }
+.expertise__tools { justify-content: center; margin-top: 34px; }
 .project-card {
   position: relative;
   border: 1px solid var(--line); border-radius: var(--radius-lg);
-  padding: 0 30px 30px;
+  padding: 0 22px 24px;
   display: flex; flex-direction: column;
   transition: border-color .25s var(--ease);
 }
@@ -497,7 +475,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .project-card__top {
   display: flex; align-items: center; gap: 10px;
-  margin: 0 -30px 22px; padding: 14px 30px;
+  margin: 0 -22px 20px; padding: 14px 22px;
   border-bottom: 1px solid var(--line);
   background: var(--bg-soft);
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
@@ -526,14 +504,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   padding: 10px 14px;
   margin-bottom: 20px;
 }
-.project-card__impact-tag {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: .68rem;
-  letter-spacing: .08em;
-  color: var(--accent);
-  margin-bottom: 4px;
-}
 
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags li {
@@ -545,12 +515,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .project-card:hover .tags li { border-color: var(--line-strong); }
 
 /* =========================================================
-   TOOLBOX
+   TOOL CHIPS
    ========================================================= */
-.toolbox__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.skill-group { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; }
-.skill-group__title { display: flex; align-items: center; gap: 10px; font-size: 1.12rem; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.skill-group__title span { font-size: 1.2rem; filter: grayscale(.45); }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chips li {
   font-family: var(--font-mono); font-size: .82rem; font-weight: 500;
@@ -602,8 +568,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   .code-window { text-align: left; max-width: 360px; margin-inline: auto; }
 
   .cards-grid { grid-template-columns: repeat(2, 1fr); }
-  .stats__grid { grid-template-columns: repeat(2, 1fr); }
-  .about__grid { grid-template-columns: 1fr; }
+  .stats__grid, .project-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 760px) {
@@ -627,12 +592,10 @@ ul { list-style: none; margin: 0; padding: 0; }
   .nav__status { display: none; }
 
   .project-grid { grid-template-columns: 1fr; }
-  .toolbox__grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 520px) {
   .cards-grid { grid-template-columns: 1fr; }
-  .stats__grid { grid-template-columns: 1fr; }
   .timeline__item { gap: 16px; }
   .btn { --btn-pad-x: 18px; font-size: .84rem; }
   .nav__brand-text { display: none; }

@@ -25,12 +25,11 @@
      side: extra fade behind the hero text on the left */
   var STOPS = [
     { id: 'hero',       az: 24,  r: 50, h: 11, ly: 15, sx: .50, veil: .04, side: .80 },
-    { id: 'stats',      az: 52,  r: 44, h: 17, ly: 13, sx: .25, veil: .42, side: .25 },
     { id: 'about',      az: 88,  r: 36, h: 27, ly: 12, sx: .30, veil: .62, side: .22 },
     { id: 'expertise',  az: 142, r: 58, h: 40, ly: 6,  sx: 0,   veil: .45, side: 0 },
     { id: 'experience', az: 205, r: 38, h: 6,  ly: 17, sx: .40, veil: .55, side: .22 },
     { id: 'projects',   az: 292, r: 46, h: 30, ly: 9,  sx: 0,   veil: .58, side: 0 },
-    { id: 'toolbox',    az: 335, r: 40, h: 36, ly: 8,  sx: 0,   veil: .55, side: 0 },
+    { id: 'videos',     az: 335, r: 40, h: 36, ly: 8,  sx: 0,   veil: .72, side: 0 },
     { id: 'contact',    az: 392, r: 60, h: 13, ly: 14, sx: 0,   veil: .22, side: 0 }
   ];
   STOPS.forEach(function (s) { s.el = document.getElementById(s.id); });

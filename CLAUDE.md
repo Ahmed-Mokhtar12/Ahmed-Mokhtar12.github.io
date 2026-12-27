@@ -25,6 +25,8 @@ See `README.md` for files, local preview and deployment.
 
 - Title is "Hospitality Management & AI Developer". Never add "Specialist".
 - The stack is described as Python and JSON, not n8n.
+- Keep it concise (owner's request, 2026-12-27): one or two short sentences per card, no new sections without asking.
+- Do not show DigitLab as the owner's company. Demo clips in `assets/video/` are trimmed so its logo and end card are not visible.
 - Keep the "65 active systems" framing and the "Sera" product naming.
 
 ## Working rules

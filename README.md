@@ -8,9 +8,9 @@ Plain HTML, CSS and JavaScript. No framework, no build step.
 
 ## Sections
 
-Hero · Ticker · Stats · About · Expertise · Experience · Projects · Toolbox · Contact
+Hero · Ticker · About (with the 4 key numbers) · Expertise (with tools) · Experience · Projects · Video · Contact
 
-The Projects section shows 10 systems; edit the `.project-card` blocks in `index.html`.
+The Projects section shows 6 systems and names 3 more in one line; edit the `.project-card` blocks in `index.html`.
 
 ## Files
 
@@ -20,8 +20,9 @@ The Projects section shows 10 systems; edit the `.project-card` blocks in `index
 | `styles.css` | Design tokens, layout, dark and light themes, responsive rules |
 | `script.js` | Theme toggle, mobile menu, scroll-spy, reveal, counter, hero boot typing |
 | `scene.js` | 3D hotel city behind the page (plain WebGL2, no library); camera stop for each section in `STOPS` |
-| `fx.css` | Futuristic layer: HUD photo frame, glow, ticker, and the 3D depth of portrait, cards and Expertise ring |
-| `fx.js` | 3D portrait, Expertise ring, particle network (only without WebGL2), cursor spotlight, 3D tilt, glitch/decode text, rotating roles, scroll progress, timeline fill, Dubai clock |
+| `fx.css` | Futuristic layer: HUD photo frame, glow, ticker, and the 3D depth of portrait, cards, Expertise ring and video phone |
+| `fx.js` | 3D portrait, Expertise ring, video phone, particle network (only without WebGL2), cursor spotlight, 3D tilt, glitch/decode text, rotating roles, scroll progress, timeline fill, Dubai clock |
+| `assets/video/` | Demo clips (720×1080 MP4) and their poster images; a clip loads only when Play is pressed |
 | `assets/profile_photo.webp` | Compressed hero photo (17 KB), JPG kept as fallback |
 | `assets/og-image.png` | 1200×630 link-preview image for LinkedIn/WhatsApp |
 | `assets/profile_photo.jpg` | Hero photo |
@@ -52,7 +53,7 @@ git push
 
 - **Rotating roles under the name:** `data-roles` on `.hero__role` in `index.html`, separated by `|`.
 - **Ticker numbers:** `.ticker__item` spans in `index.html` (the row is repeated twice for the loop).
-
+- **Add a video:** copy a `.video-item` block in `#videos`, and put the MP4 (H.264, 2:3) and a WebP poster in `assets/video/`.
 - **Text:** edit `index.html`.
 - **Accent colour:** `--accent`, `--accent-dim` and `--accent-10` at the top of
   `styles.css`, set once for dark and once for light.
