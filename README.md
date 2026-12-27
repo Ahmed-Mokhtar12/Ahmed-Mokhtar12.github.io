@@ -10,9 +10,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step.
 
 Hero · Ticker · Stats · About · Expertise · Experience · Projects · Toolbox · Contact
 
-The Projects section shows 8 systems: Email Agent, WhatsApp Agent, Voice AI / PBX
-Assistant, Social Media Engagement, Reporting Dashboards, Knowledge Base, Sera Vision
-(guest flow and queue analytics) and Sera Sight (smart camera retrofit).
+The Projects section shows 10 systems; edit the `.project-card` blocks in `index.html`.
 
 ## Files
 
@@ -21,8 +19,9 @@ Assistant, Social Media Engagement, Reporting Dashboards, Knowledge Base, Sera V
 | `index.html` | All content and markup |
 | `styles.css` | Design tokens, layout, dark and light themes, responsive rules |
 | `script.js` | Theme toggle, mobile menu, scroll-spy, reveal, counter, hero boot typing |
-| `fx.css` | Futuristic layer: background grid/scanlines, HUD photo frame, glow, tilt cards, ticker |
-| `fx.js` | Particle network, cursor spotlight, 3D tilt, glitch/decode text, rotating roles, scroll progress, timeline fill, Dubai clock |
+| `scene.js` | 3D hotel city behind the page (plain WebGL2, no library); camera stop for each section in `STOPS` |
+| `fx.css` | Futuristic layer: HUD photo frame, glow, ticker, and the 3D depth of portrait, cards and Expertise ring |
+| `fx.js` | 3D portrait, Expertise ring, particle network (only without WebGL2), cursor spotlight, 3D tilt, glitch/decode text, rotating roles, scroll progress, timeline fill, Dubai clock |
 | `assets/profile_photo.webp` | Compressed hero photo (17 KB), JPG kept as fallback |
 | `assets/og-image.png` | 1200×630 link-preview image for LinkedIn/WhatsApp |
 | `assets/profile_photo.jpg` | Hero photo |
