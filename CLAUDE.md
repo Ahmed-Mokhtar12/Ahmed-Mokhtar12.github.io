@@ -17,6 +17,8 @@ See `README.md` for files, local preview and deployment.
   camera stop per section (`STOPS`). `veil` keeps it dim behind text. The portrait, cards, Expertise ring
   and video phone are CSS 3D in `fx.css` + `fx.js`. The ring turns only when the visitor asks.
 - All motion turns off under prefers-reduced-motion (still city, plain Expertise grid).
+- Hero: name on the left, photo on the right, centres level, on every screen size including phones
+  (owner's request, 2026-12-27). Never stack the photo above the name.
 - One typeface: JetBrains Mono.
 - One accent: gold (`#d9a463` dark, `#a3701f` light). No teal or blue.
 - The blinking cursor beside the name uses the text colour, not the accent.
