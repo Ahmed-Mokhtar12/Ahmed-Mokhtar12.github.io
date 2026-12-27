@@ -9,13 +9,11 @@ See `README.md` for files, local preview and deployment.
 
 ## Design rules (decided by the owner)
 
-- Futuristic terminal / HUD style (decided 2026-12-18, replaces the old "no glow" minimal rule):
-  HUD photo frame, glitch/decode text, soft gold glow.
-- 3D depth: `scene.js` draws a night city around one hotel tower in plain WebGL2 (no library).
-  The camera moves to a new stop per section (`STOPS`). The portrait, cards and the Expertise
-  ring are CSS 3D in `fx.css` + `fx.js`. Without WebGL2 the old 2D particles return.
-- Do not add `isolation`, `backdrop-filter` or `overflow: hidden` to `.fx-card`: they flatten its 3D layers.
-- All motion turns off under prefers-reduced-motion (still city, plain Expertise grid).
+- Calm and minimal (decided 2026-12-27, replaces the HUD / terminal style: "too noisy and too busy"):
+  no ticker, glitch, typing, scanlines, glow, badges, emojis or card boxes. Hairlines and empty space instead.
+- Depth stays, quietly, in three places: the skyline (`scene.js`, WebGL2, visible only behind the hero
+  and Contact), the portrait tilt and the video phone. Without WebGL2 the page has a plain background.
+- All motion turns off under prefers-reduced-motion.
 - One typeface: JetBrains Mono.
 - One accent: gold (`#d9a463` dark, `#a3701f` light). No teal or blue.
 - The blinking cursor beside the name uses the text colour, not the accent.
@@ -25,7 +23,7 @@ See `README.md` for files, local preview and deployment.
 
 - Title is "Hospitality Management & AI Developer". Never add "Specialist".
 - The stack is described as Python and JSON, not n8n.
-- Keep it concise (owner's request, 2026-12-27): one or two short sentences per card, no new sections without asking.
+- Keep it concise (owner's request, 2026-12-27): one or two short sentences per item, no new sections without asking.
 - Do not show DigitLab as the owner's company. Demo clips in `assets/video/` are trimmed so its logo and end card are not visible.
 - Keep the "65 active systems" framing and the "Sera" product naming.
 

@@ -92,73 +92,8 @@
     revealEls.forEach(function (el) { revealObs.observe(el); });
   }
 
-  /* ---------- Animated counters ---------- */
-  const counters = document.querySelectorAll('[data-count]');
-
-  function animateCount(el) {
-    const target = parseFloat(el.getAttribute('data-count')) || 0;
-    const suffix = el.getAttribute('data-suffix') || '';
-    if (prefersReducedMotion) { el.textContent = target + suffix; return; }
-
-    const duration = 1400;
-    const start = performance.now();
-    function tick(now) {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
-      el.textContent = Math.round(eased * target) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-
-  if (counters.length) {
-    if (!('IntersectionObserver' in window)) {
-      counters.forEach(animateCount);
-    } else {
-      const countObs = new IntersectionObserver(function (entries, obs) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            animateCount(entry.target);
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.6 });
-      counters.forEach(function (c) { countObs.observe(c); });
-    }
-  }
-
   /* ---------- Footer year ---------- */
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  /* ---------- Boot-sequence typing (hero) ---------- */
-  const bootLines = document.querySelectorAll('.boot-line');
-  if (bootLines.length) {
-    if (prefersReducedMotion) {
-      bootLines.forEach(function (line) { line.textContent = line.getAttribute('data-text') || ''; });
-    } else {
-      let i = 0;
-      function typeLine() {
-        if (i >= bootLines.length) return;
-        const line = bootLines[i];
-        const text = line.getAttribute('data-text') || '';
-        line.classList.add('is-typing');
-        let c = 0;
-        const speed = 16;
-        (function step() {
-          line.textContent = text.slice(0, c);
-          c++;
-          if (c <= text.length) {
-            setTimeout(step, speed);
-          } else {
-            line.classList.remove('is-typing');
-            i++;
-            setTimeout(typeLine, 120);
-          }
-        })();
-      }
-      typeLine();
-    }
-  }
 
 })();

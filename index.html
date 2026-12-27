@@ -42,43 +42,28 @@
   <!-- Font: JetBrains Mono only — a single monospace typeface throughout -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="fx.css" />
 </head>
 <body>
-  <!-- Futuristic background layers (see fx.css / fx.js) -->
-  <div class="fx-progress" aria-hidden="true"></div>
-  <div class="fx-grid" aria-hidden="true"></div>
+  <!-- Quiet 3D skyline behind the hero and the contact section (scene.js) -->
   <canvas id="scene3d" aria-hidden="true"></canvas>
-  <canvas id="fxCanvas" aria-hidden="true"></canvas>
-  <div class="fx-scanlines" aria-hidden="true"></div>
-  <div class="fx-spot" aria-hidden="true"></div>
 
   <!-- ===================== NAV ===================== -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="#hero" class="nav__brand">
-        <span class="nav__brand-mark">AM</span>
-        <span class="nav__brand-text">Ahmed Mokhtar</span>
-      </a>
+      <a href="#hero" class="nav__brand">Ahmed Mokhtar</a>
 
       <nav class="nav__links" id="navLinks" aria-label="Primary">
         <a href="#about" class="nav__link">About</a>
-        <a href="#expertise" class="nav__link">Expertise</a>
-        <a href="#experience" class="nav__link">Experience</a>
         <a href="#projects" class="nav__link">Projects</a>
+        <a href="#experience" class="nav__link">Experience</a>
         <a href="#videos" class="nav__link">Video</a>
         <a href="#contact" class="nav__link">Contact</a>
       </nav>
 
       <div class="nav__actions">
-        <span class="nav__status" title="Ahmed's AI automation system">
-          <span class="nav__status-dot" aria-hidden="true"></span>
-          SERA · ONLINE<span class="nav__clock-wrap"> · <span class="nav__clock" aria-label="Dubai time">--:--</span></span>
-        </span>
-
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">
           <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -98,350 +83,141 @@
 
   <main>
     <!-- ===================== HERO ===================== -->
-    <section class="hero section" id="hero">
+    <section class="hero" id="hero">
       <div class="container hero__inner">
-        <div class="hero__content reveal">
-          <div class="code-window" aria-hidden="true">
-            <div class="code-window__bar">
-              <span class="code-window__dots"><i></i><i></i><i></i></span>
-              <span class="code-window__file">hospitality_ai.core — zsh</span>
-            </div>
-            <div class="hero__boot code-window__body" id="bootLines">
-              <p class="boot-line" data-text="initializing hospitality_ai.core"></p>
-              <p class="boot-line" data-text="front_office.module ......... ONLINE"></p>
-              <p class="boot-line" data-text="guest_experience.module ..... ONLINE"></p>
-              <p class="boot-line" data-text="automation_engine ............ ACTIVE"></p>
-            </div>
-          </div>
-
+        <div class="hero__content">
           <p class="hero__eyebrow">Hospitality Management &amp; AI Developer</p>
-          <h1 class="hero__name"><span class="hero__name-text" data-text="Ahmed Mokhtar">Ahmed Mokhtar</span><span class="hero__cursor" aria-hidden="true"></span></h1>
-          <p class="hero__headline"><span class="hero__headline-prefix">&gt; building</span><span class="hero__role" data-roles="AI agents for hotels|WhatsApp &amp; email automation|Voice AI / PBX assistants|computer vision for guest flow|smarter guest experiences">AI agents for hotels</span></p>
-          <p class="hero__intro">
-            20+ years on the hotel floor, now building the AI that runs behind it.
-          </p>
+          <h1 class="hero__name">Ahmed Mokhtar<span class="hero__cursor" aria-hidden="true"></span></h1>
+          <p class="hero__intro">20+ years on the hotel floor, now building the AI that runs behind it.</p>
           <div class="hero__cta">
-            <a href="#projects" class="btn btn--primary">View Projects</a>
-            <a href="https://www.linkedin.com/in/ahmed-mokhtar-hospitality-ai/" target="_blank" rel="noopener" class="btn btn--ghost">
-              LinkedIn
-            </a>
-            <a href="https://github.com/Ahmed-Mokhtar12" target="_blank" rel="noopener" class="btn btn--ghost">
-              GitHub
-            </a>
-            <a href="#contact" class="btn btn--ghost">Contact</a>
+            <a href="#projects" class="btn btn--primary">View projects</a>
+            <a href="#contact" class="btn">Contact</a>
           </div>
         </div>
 
-        <div class="hero__visual reveal">
-          <!-- PHOTO PLACEHOLDER — see README to swap the monogram for a real photo -->
-          <div class="scan-frame" id="avatar">
-            <span class="hud-ring hud-ring--1" aria-hidden="true"></span>
-            <span class="hud-ring hud-ring--2" aria-hidden="true"></span>
-            <span class="hud-ring hud-ring--3" aria-hidden="true"></span>
-            <span class="hud-orbit" aria-hidden="true"><i></i></span>
-            <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
-            <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
-            <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
-            <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
-            <span class="hud-label hud-label--1" aria-hidden="true">ID <b>AM-01</b></span>
-            <span class="hud-label hud-label--2" aria-hidden="true">SYSTEMS <b>65+</b></span>
-            <span class="hud-label hud-label--3" aria-hidden="true">EXP <b>20+ YRS</b></span>
-            <div class="scan-frame__photo">
+        <div class="portrait" id="avatar">
+          <div class="portrait__photo">
               <picture>
                 <source srcset="assets/profile_photo.webp" type="image/webp" />
-                <img class="avatar__photo" src="assets/profile_photo.jpg" alt="Ahmed Mokhtar" width="640" height="581" fetchpriority="high" />
+                <img class="portrait__img" src="assets/profile_photo.jpg" alt="Ahmed Mokhtar" width="640" height="581" fetchpriority="high" />
               </picture>
-            </div>
           </div>
         </div>
       </div>
-      <a href="#about" class="hero__scroll" aria-label="Scroll to content">
-        <span class="hero__scroll-label">SCROLL</span>
-        <span class="hero__scroll-line" aria-hidden="true"></span>
-      </a>
     </section>
-
-    <!-- ===================== TICKER ===================== -->
-    <div class="ticker" aria-label="Key numbers">
-      <div class="ticker__track"><span class="ticker__item"><b>65+</b> ACTIVE SYSTEMS</span><span class="ticker__item"><b>994</b> VOICE CALLS ANSWERED</span><span class="ticker__item"><b>96%</b> WHATSAPP AI-ANSWERED</span><span class="ticker__item"><b>9,776</b> EMAILS TRIAGED</span><span class="ticker__item"><b>6,351</b> REVIEWS TRACKED</span><span class="ticker__item"><b>20+</b> YEARS IN HOSPITALITY</span><span class="ticker__item">POWERED BY <b>SERA</b></span><span aria-hidden="true" style="display:contents"><span class="ticker__item"><b>65+</b> ACTIVE SYSTEMS</span><span class="ticker__item"><b>994</b> VOICE CALLS ANSWERED</span><span class="ticker__item"><b>96%</b> WHATSAPP AI-ANSWERED</span><span class="ticker__item"><b>9,776</b> EMAILS TRIAGED</span><span class="ticker__item"><b>6,351</b> REVIEWS TRACKED</span><span class="ticker__item"><b>20+</b> YEARS IN HOSPITALITY</span><span class="ticker__item">POWERED BY <b>SERA</b></span></span></div>
-    </div>
 
     <!-- ===================== ABOUT ===================== -->
-    <section class="about section" id="about">
+    <section class="section" id="about">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="section-head__eyebrow">// About</p>
-          <h2 class="section-head__title">Hotel operations, engineered into automation</h2>
-          <p class="section-head__intro">I know the front office from the inside: the queues, the follow-ups, the handoffs. I build AI that takes the repetitive part, so staff have more time for the guest.</p>
-        </div>
-
-        <div class="stats__grid">
-          <div class="stat-card reveal">
-            <span class="stat-card__tag">METRIC</span>
-            <div class="stat-card__num"><span data-count="20" data-suffix="+">0</span></div>
-            <div class="stat-card__label">Years in hotels</div>
-          </div>
-          <div class="stat-card reveal">
-            <span class="stat-card__tag">REPUTATION</span>
-            <div class="stat-card__num">+<span data-count="6" data-suffix="%">0</span></div>
-            <div class="stat-card__label">Hotel reputation score</div>
-          </div>
-          <div class="stat-card reveal">
-            <span class="stat-card__tag">REVENUE</span>
-            <div class="stat-card__num">+<span data-count="11" data-suffix="%">0</span></div>
-            <div class="stat-card__label">Front office upselling</div>
-          </div>
-          <div class="stat-card reveal">
-            <span class="stat-card__tag">AWARDS</span>
-            <div class="stat-card__num"><span data-count="2" data-suffix="×">0</span></div>
-            <div class="stat-card__label">Manager of the Year</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== EXPERTISE ===================== -->
-    <section class="expertise section" id="expertise">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-head__eyebrow">// Expertise</p>
-          <h2 class="section-head__title">Where hospitality meets automation</h2>
-        </div>
-
-        <div class="cards-grid">
-          <article class="feature-card reveal">
-            <div class="feature-card__icon">🏨</div>
-            <h3>Hotel Operations</h3>
-            <p>Front office, guest relations and service recovery.</p>
-          </article>
-          <article class="feature-card reveal">
-            <div class="feature-card__icon">💬</div>
-            <h3>AI Guest Communication</h3>
-            <p>WhatsApp, email and social replies in the hotel's voice.</p>
-          </article>
-          <article class="feature-card reveal">
-            <div class="feature-card__icon">📞</div>
-            <h3>Voice AI</h3>
-            <p>Answers the hotel phone, hands over to a person.</p>
-          </article>
-          <article class="feature-card reveal">
-            <div class="feature-card__icon">🔗</div>
-            <h3>Python Automation</h3>
-            <p>Hotel tools, data and teams connected end to end.</p>
-          </article>
-          <article class="feature-card reveal">
-            <div class="feature-card__icon">📚</div>
-            <h3>Knowledge Base / RAG</h3>
-            <p>AI answers only from approved hotel facts.</p>
-          </article>
-          <article class="feature-card reveal">
-            <div class="feature-card__icon">📊</div>
-            <h3>Dashboards</h3>
-            <p>Every channel in one live management view.</p>
-          </article>
-        </div>
-
-        <ul class="chips expertise__tools reveal" aria-label="Tools">
-          <li>Python</li><li>JSON</li><li>Claude / OpenAI APIs</li><li>RAG</li><li>ElevenLabs</li><li>Asterisk / FreePBX</li><li>WhatsApp Business API</li><li>Microsoft Graph</li><li>Supabase / PostgreSQL</li><li>React + TypeScript</li><li>Node.js</li><li>Linux + Docker</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===================== EXPERIENCE ===================== -->
-    <section class="experience section" id="experience">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-head__eyebrow">// Experience</p>
-          <h2 class="section-head__title">A career built on the hotel floor</h2>
-        </div>
-
-        <div class="timeline">
-          <div class="timeline__item reveal">
-            <div class="timeline__marker timeline__marker--accent" aria-hidden="true"></div>
-            <div class="timeline__content timeline__content--accent">
-              <span class="timeline__log timeline__log--accent">LOG_01 :: AI_AUTOMATION</span>
-              <h3>Front Office Manager · AI Automation Lead</h3>
-              <p class="timeline__role">Two Seasons Hotel &amp; Apartments · Dubai</p>
-            </div>
-          </div>
-          <div class="timeline__item reveal">
-            <div class="timeline__marker" aria-hidden="true"></div>
-            <div class="timeline__content">
-              <span class="timeline__log">LOG_02 :: OPERATIONS</span>
-              <h3>Duty Manager → Assistant Front Office Manager</h3>
-              <p class="timeline__role">Gloria Hotel &amp; Furnished Apartments · Dubai</p>
-            </div>
-          </div>
-          <div class="timeline__item reveal">
-            <div class="timeline__marker" aria-hidden="true"></div>
-            <div class="timeline__content">
-              <span class="timeline__log">LOG_03 :: GUEST_RELATIONS</span>
-              <h3>Shift Leader, acting Duty Manager</h3>
-              <p class="timeline__role">Ayla Hotel · Al Ain</p>
-            </div>
-          </div>
-          <div class="timeline__item reveal">
-            <div class="timeline__marker" aria-hidden="true"></div>
-            <div class="timeline__content">
-              <span class="timeline__log">LOG_04 :: FOUNDATION</span>
-              <h3>Front Desk Agent → Supervisor</h3>
-              <p class="timeline__role">Hilton Ain Sokhna &amp; Hilton Hurghada Resort · Egypt</p>
-            </div>
-          </div>
-        </div>
+        <h2 class="lead reveal">I know the front office from the inside. I build AI that takes the repetitive part, so staff have more time for the guest.</h2>
+        <dl class="numbers reveal">
+          <div><dt>Years in hotels</dt><dd>20+</dd></div>
+          <div><dt>Hotel reputation score</dt><dd>+6%</dd></div>
+          <div><dt>Front office upselling</dt><dd>+11%</dd></div>
+          <div><dt>Manager of the Year</dt><dd>2×</dd></div>
+        </dl>
       </div>
     </section>
 
     <!-- ===================== PROJECTS ===================== -->
-    <section class="projects section" id="projects">
+    <section class="section" id="projects">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-head__eyebrow">// Projects [ 65+_ACTIVE_SYSTEMS_ONLINE ]</p>
-          <h2 class="section-head__title">Selected hospitality AI work</h2>
-          <p class="section-head__intro">Six of <strong>65+ live systems</strong> at Two Seasons Hotel &amp; Apartments, Dubai. Counts from the systems' own logs, December 2026.</p>
+          <h2>Projects</h2>
+          <p>Six of 65+ active systems at Two Seasons Hotel &amp; Apartments, Dubai. Counts as of December 2026.</p>
         </div>
-
-        <div class="project-grid">
-          <article class="project-card reveal">
-            <div class="project-card__top">
-              <span class="project-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="project-card__id">sera-whatsapp.sys</span>
-              <span class="project-card__status">ACTIVE</span>
-            </div>
-            <span class="project-card__mark" aria-hidden="true">📱</span>
+        <ul class="rows">
+          <li class="row reveal">
             <h3>Sera WhatsApp Agent</h3>
-            <p>Answers guests day and night: live room rates, requests sent to the right department, a person can take over any chat.</p>
-            <p class="project-card__impact">4,282 messages, 96% answered by AI. Internal study: first reply from about 45 minutes to about 10 seconds, about 25% more leads.</p>
-            <ul class="tags">
-              <li>WhatsApp API</li><li>AI Agent</li><li>Live Rates</li>
-            </ul>
-          </article>
-          <article class="project-card reveal">
-            <div class="project-card__top">
-              <span class="project-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="project-card__id">sera-voice.sys</span>
-              <span class="project-card__status">ACTIVE</span>
-            </div>
-            <span class="project-card__mark" aria-hidden="true">📞</span>
+            <p>Answers guests day and night, with a person able to take over any chat. Internal study: first reply went from about 45 minutes to about 10 seconds, with about 25% more leads.</p>
+            <p class="row__num"><b>96%</b> answered by AI</p>
+          </li>
+          <li class="row reveal">
             <h3>Sera Voice</h3>
-            <p>Picks up the hotel phone, answers questions and rates, and transfers to the right desk when needed.</p>
-            <p class="project-card__impact">994 calls, 83% successful, picked up in 0.2 seconds.</p>
-            <ul class="tags">
-              <li>ElevenLabs</li><li>FreePBX</li><li>Asterisk</li>
-            </ul>
-          </article>
-          <article class="project-card reveal">
-            <div class="project-card__top">
-              <span class="project-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="project-card__id">sera-email.sys</span>
-              <span class="project-card__status">ACTIVE</span>
-            </div>
-            <span class="project-card__mark" aria-hidden="true">✉</span>
-            <h3>Sera Email &amp; Mailbox Triage</h3>
-            <p>Replies to guest emails from approved facts and routes the rest to the department that owns it.</p>
-            <p class="project-card__impact">9,776 emails sorted, 2,792 routed to 19 departments, 71% of the noise removed.</p>
-            <ul class="tags">
-              <li>Microsoft Graph</li><li>RAG</li><li>Audit Log</li>
-            </ul>
-          </article>
-          <article class="project-card reveal">
-            <div class="project-card__top">
-              <span class="project-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="project-card__id">reputation-rates.sys</span>
-              <span class="project-card__status">ACTIVE</span>
-            </div>
-            <span class="project-card__mark" aria-hidden="true">⭐</span>
-            <h3>Reputation &amp; Rate Intelligence</h3>
-            <p>Collects new guest reviews and competitor room rates, then sends management one daily summary.</p>
-            <p class="project-card__impact">6,351 reviews from 20 sites. 35 competitor rates every working day.</p>
-            <ul class="tags">
-              <li>Python</li><li>Web Scraping</li><li>Revenue</li>
-            </ul>
-          </article>
-          <article class="project-card reveal">
-            <div class="project-card__top">
-              <span class="project-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="project-card__id">autofix-agent.sys</span>
-              <span class="project-card__status">ACTIVE</span>
-            </div>
-            <span class="project-card__mark" aria-hidden="true">🛠</span>
+            <p>Picks up the hotel phone and transfers to the right desk when needed.</p>
+            <p class="row__num"><b>994</b> calls answered</p>
+          </li>
+          <li class="row reveal">
+            <h3>Sera Email</h3>
+            <p>Replies from approved hotel facts and routes the rest to the right department.</p>
+            <p class="row__num"><b>9,776</b> emails sorted</p>
+          </li>
+          <li class="row reveal">
+            <h3>Reputation &amp; Rates</h3>
+            <p>Collects guest reviews and competitor rates into one daily summary.</p>
+            <p class="row__num"><b>6,351</b> reviews tracked</p>
+          </li>
+          <li class="row reveal">
             <h3>Auto-Fix Agent</h3>
-            <p>Watches every automation, finds the root cause of a failure and applies safe, approved fixes with rollback.</p>
-            <p class="project-card__impact">1,290 errors grouped into 189 incidents, about $0.17 per AI check.</p>
-            <ul class="tags">
-              <li>Claude API</li><li>Linux</li><li>Rollback</li>
-            </ul>
-          </article>
-          <article class="project-card reveal">
-            <div class="project-card__top">
-              <span class="project-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="project-card__id">sera-vision.sys</span>
-              <span class="project-card__status">ACTIVE</span>
-            </div>
-            <span class="project-card__mark" aria-hidden="true">🎥</span>
+            <p>Finds why an automation failed and applies safe, approved fixes.</p>
+            <p class="row__num"><b>1,290</b> errors caught</p>
+          </li>
+          <li class="row reveal">
             <h3>Sera Vision</h3>
-            <p>Counts people in the lobby from the existing camera. No faces, no names, no stored video.</p>
-            <p class="project-card__impact">Signed off in July 2026, backed by 982 automated tests.</p>
-            <ul class="tags">
-              <li>Computer Vision</li><li>Privacy by Design</li>
-            </ul>
-          </article>
+            <p>Counts people in the lobby. No faces, no names, no stored video.</p>
+            <p class="row__num"><b>982</b> automated tests</p>
+          </li>
+        </ul>
+        <p class="tools reveal">Built with Python, JSON, Claude and OpenAI APIs, RAG, ElevenLabs, WhatsApp Business API, Supabase and React.</p>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Experience</h2>
         </div>
-        <p class="projects__more reveal">Also running: social media replies, management dashboard, hotel knowledge base.</p>
+        <ul class="rows">
+          <li class="row row--two reveal">
+            <h3>Front Office Manager, AI Automation Lead</h3>
+            <p>Two Seasons Hotel &amp; Apartments, Dubai</p>
+          </li>
+          <li class="row row--two reveal">
+            <h3>Duty Manager, then Assistant Front Office Manager</h3>
+            <p>Gloria Hotel &amp; Furnished Apartments, Dubai</p>
+          </li>
+          <li class="row row--two reveal">
+            <h3>Shift Leader, acting Duty Manager</h3>
+            <p>Ayla Hotel, Al Ain</p>
+          </li>
+          <li class="row row--two reveal">
+            <h3>Front Desk Agent, then Supervisor</h3>
+            <p>Hilton Ain Sokhna &amp; Hilton Hurghada Resort, Egypt</p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <!-- ===================== VIDEO ===================== -->
-    <section class="videos section" id="videos">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-head__eyebrow">// Video</p>
-          <h2 class="section-head__title">See it working</h2>
+    <section class="section" id="videos">
+      <div class="container video-item reveal">
+        <!-- The file loads only when Play is pressed. -->
+        <div class="phone">
+          <div class="phone__screen">
+          <video poster="assets/video/hotel-reviews.webp" width="720" height="1080" preload="none" playsinline controls aria-label="Hotel Reviews Aggregator demo, 31 seconds">
+            <source src="assets/video/hotel-reviews.mp4" type="video/mp4" />
+          </video>
+            <button class="phone__play" type="button" aria-label="Play the Hotel Reviews Aggregator demo" hidden><span aria-hidden="true">▶</span></button>
+          </div>
         </div>
-
-        <!-- One .video-item per clip. The file loads only when Play is pressed. -->
-        <div class="videos__list">
-          <article class="video-item reveal">
-            <div class="phone">
-              <div class="phone__screen">
-                <video poster="assets/video/hotel-reviews.webp" width="720" height="1080" preload="none" playsinline controls aria-label="Hotel Reviews Aggregator demo, 31 seconds">
-                  <source src="assets/video/hotel-reviews.mp4" type="video/mp4" />
-                </video>
-                <button class="phone__play" type="button" aria-label="Play the Hotel Reviews Aggregator demo" hidden><span aria-hidden="true">▶</span></button>
-              </div>
-            </div>
-            <div class="video-item__text">
-              <span class="timeline__log timeline__log--accent">DEMO :: 00:31</span>
-              <h3>Hotel Reviews Aggregator</h3>
-              <p>Every guest review from 19 sites in one table, low ratings first.</p>
-              <p class="video-item__note">Sample data on screen, AI voice.</p>
-            </div>
-          </article>
+        <div class="section-head">
+          <h2>Hotel Reviews Aggregator</h2>
+          <p>Every guest review from 19 sites in one table, low ratings first. Sample data, AI voice.</p>
         </div>
       </div>
     </section>
 
     <!-- ===================== CONTACT ===================== -->
-    <section class="contact section" id="contact">
-      <div class="container">
-        <div class="contact__card reveal">
-          <p class="section-head__eyebrow">// Contact</p>
-          <h2 class="contact__title">Let's build smarter hospitality operations</h2>
-          <p class="contact__text">
-            Tell me what slows your team down.
-          </p>
-          <div class="contact__links">
-            <a href="https://www.linkedin.com/in/ahmed-mokhtar-hospitality-ai/" target="_blank" rel="noopener" class="btn btn--primary">LinkedIn</a>
-            <a href="https://github.com/Ahmed-Mokhtar12" target="_blank" rel="noopener" class="btn btn--ghost">GitHub</a>
-            <a href="mailto:ahmed.mokhtar12@gmail.com" class="btn btn--ghost">Email</a>
-            <a href="tel:+971505913426" class="btn btn--ghost">Phone</a>
-          </div>
-          <p class="contact__email">
-            <a href="mailto:ahmed.mokhtar12@gmail.com">ahmed.mokhtar12@gmail.com</a>
-            <span aria-hidden="true"> · </span>
-            <a href="tel:+971505913426">+971 50 591 3426</a>
-          </p>
-        </div>
+    <section class="section contact" id="contact">
+      <div class="container reveal">
+        <h2 class="lead">Tell me what slows your team down.</h2>
+        <a href="mailto:ahmed.mokhtar12@gmail.com" class="btn btn--primary">Email me</a>
+        <ul class="contact__links">
+          <li><a href="tel:+971505913426">+971 50 591 3426</a></li>
+          <li><a href="https://www.linkedin.com/in/ahmed-mokhtar-hospitality-ai/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/Ahmed-Mokhtar12" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
       </div>
     </section>
   </main>
@@ -450,7 +226,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <p class="footer__copy">© <span id="year"></span> Ahmed Mokhtar — Hospitality Management &amp; AI Developer.</p>
-      <a href="#hero" class="footer__top" aria-label="Back to top">↑ Back to top</a>
+      <a href="#hero" class="footer__top">Back to top</a>
     </div>
   </footer>
 
