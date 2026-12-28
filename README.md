@@ -26,7 +26,7 @@ The Projects section shows 6 systems and names 3 more in one line; edit the `.pr
 | `assets/profile_photo.webp` | Compressed hero photo (17 KB), JPG kept as fallback |
 | `assets/og-image.png` | 1200×630 link-preview image for LinkedIn/WhatsApp |
 | `assets/profile_photo.jpg` | Hero photo |
-| `assets/favicon.svg` | Browser tab icon |
+| `assets/favicon.svg` | Browser tab icon: gold AM on black, like the header logo. After changing it, raise `?v=` in `index.html` |
 | `CLAUDE.md` | Project context and rules for Claude Code |
 
 ## Run locally
