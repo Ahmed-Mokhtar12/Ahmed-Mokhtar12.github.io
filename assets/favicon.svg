@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Same look as the AM logo in the header. The letters are drawn as lines, so no font is needed. -->
+  <!-- Same look as the AM logo in the header. The letters are drawn as shapes, so no font is needed. -->
   <rect x="1.5" y="1.5" width="61" height="61" rx="13" fill="#0a0a0a" stroke="#6b5233" stroke-width="3"/>
-  <path d="M10 46 19.5 18h1L30 46M13.5 37h13M36 46V18l9 15 9-15v28" fill="none" stroke="#d9a463" stroke-width="5.5" stroke-linejoin="bevel" stroke-linecap="butt"/>
+  <path fill="#d9a463" fill-rule="evenodd" d="M7.5 46 15.7 17h6.6L30.5 46h-6l-1.7-6.5h-7.6L13.5 46zM16.5 34.3h5L19 24.5zM33.5 46V17h6.3l5.2 11.2L50.2 17h6.3v29h-5.7V28.5L46.7 37h-3.4l-4.1-8.5V46z"/>
 </svg>
